@@ -1,0 +1,42 @@
+/* Uses your app's CSS variables if present; falls back otherwise. */
+.hf-form { display: grid; gap: .75rem; max-width: 34rem; }
+.hf-form label { display: grid; gap: .3rem; font-weight: 600; }
+.hf-form input, .hf-form select, .hf-form textarea {
+  font: inherit; font-weight: 400; padding: .6rem .7rem;
+  border: 1px solid var(--border, #c9ccd3); border-radius: 6px; background: var(--surface, #fff); color: inherit;
+}
+.hf-form button, .hf-admin button { font: inherit; padding: .55rem 1rem; border-radius: 6px; cursor: pointer;
+  border: 1px solid var(--primary, #2f5d8a); background: var(--primary, #2f5d8a); color: #fff; }
+.hf-form button:disabled { opacity: .6; cursor: wait; }
+:is(.hf-form, .hf-admin, .hf-slider) :focus-visible { outline: 3px solid var(--primary, #2f5d8a); outline-offset: 2px; }
+.hf-error { color: #b3261e; margin: 0; }
+.hf-note { padding: 1rem; border-left: 4px solid var(--primary, #2f5d8a); background: var(--surface-2, #f2f5f9); }
+.hf-fine { font-size: .8rem; opacity: .75; margin: 0; }
+.hf-link { background: none !important; border: 0 !important; color: var(--primary, #2f5d8a) !important; text-decoration: underline; padding: 0 !important; }
+
+/* Hide Google's floating badge; the text notice in the form covers the attribution requirement */
+.grecaptcha-badge { visibility: hidden; }
+
+.hf-slider { text-align: center; padding: 2.5rem 1rem; max-width: 46rem; margin: 0 auto; }
+.hf-slider figure { margin: 0 0 1.25rem; min-height: 9rem; }
+.hf-slider blockquote { font-size: 1.25rem; line-height: 1.55; margin: .75rem 0; }
+.hf-slider figcaption { font-weight: 600; }
+.hf-slider figcaption span { font-weight: 400; opacity: .75; }
+.hf-stars { color: #e0a100; letter-spacing: .15em; }
+.hf-controls { display: flex; gap: .4rem; justify-content: center; align-items: center; margin-bottom: 1rem; }
+.hf-controls button { width: .7rem; height: .7rem; padding: 0; border-radius: 50%; border: 0; background: var(--border, #c9ccd3); cursor: pointer; }
+.hf-controls button.on { background: var(--primary, #2f5d8a); }
+.hf-controls button:first-child, .hf-controls button:last-child { width: auto; height: auto; background: none; font-size: 1.5rem; color: inherit; }
+.hf-slider .hf-form { margin: 1rem auto 0; text-align: left; }
+
+.hf-admin { display: grid; gap: 1rem; }
+.hf-toggle { display: flex; gap: .5rem; align-items: center; }
+.hf-tabs { display: flex; gap: .4rem; flex-wrap: wrap; }
+.hf-tabs button { background: transparent; color: inherit; }
+.hf-tabs button.on { background: var(--primary, #2f5d8a); color: #fff; }
+.hf-item { border: 1px solid var(--border, #c9ccd3); border-radius: 8px; padding: .9rem 1rem; display: grid; gap: .5rem; }
+.hf-item.pending, .hf-item.new { border-left: 4px solid #e0a100; }
+.hf-item.approved { border-left: 4px solid #2e7d32; }
+.hf-item.rejected { opacity: .6; }
+.hf-item div { display: flex; gap: .4rem; flex-wrap: wrap; }
+.hf-item p { margin: 0; }
