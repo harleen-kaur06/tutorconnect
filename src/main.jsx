@@ -1,6 +1,7 @@
 import EnquiryForm from "./forms/EnquiryForm";
 import TestimonialSlider from "./forms/TestimonialSlider";
 import AdminFeedback from "./forms/AdminFeedback";
+import { submitPublicForm } from "./forms/recaptcha";
 import "./forms/forms.css";
 import React, { useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
@@ -136,6 +137,7 @@ function App(){
     if(action==='signup'){
       if(!reg.parent.trim()||!reg.child.trim()||!reg.grade.trim()){setBusy(false);setNotice('Please fill in your name, your child’s name and grade.');return}
       if(password.length<8){setBusy(false);setNotice('Password must be at least 8 characters.');return}
+	  try{ await submitPublicForm(supabase,'register',{}) }catch(err){ setBusy(false); setNotice(err.message); return }
     }
     const result=action==='signup'
       ? await supabase.auth.signUp({email,password,options:{emailRedirectTo:`${window.location.origin}${import.meta.env.BASE_URL}`,data:{full_name:reg.parent.trim(),child_name:reg.child.trim(),grade:reg.grade.trim(),learning_needs:reg.needs.trim()}}})
@@ -359,11 +361,14 @@ function App(){
 
 function MarketingPage({page,navigate}){
   const privacy=page==='privacy', terms=page==='terms', legal=privacy||terms
+  const goTo=(id)=>{ const scroll=()=>document.getElementById(id)?.scrollIntoView({behavior:'smooth'}); if(legal){navigate('home');setTimeout(scroll,100)}else scroll() }
   return <div className="public-site">
     <header className="public-nav">
       <button className="public-brand" onClick={()=>navigate('home')}><span className="brand-mark"><GraduationCap size={23}/></span><span>Harleen Tutoring Portal</span></button>
       <nav className="public-links">
         <button onClick={()=>navigate('home')}>Home</button>
+		<button onClick={()=>goTo('testimonials')}>Reviews</button>
+        <button onClick={()=>goTo('enquiry')}>Contact</button>
         <button onClick={()=>navigate('privacy')}>Privacy</button>
         <button onClick={()=>navigate('terms')}>Terms</button>
       </nav>
@@ -405,9 +410,7 @@ function MarketingPage({page,navigate}){
         <div className="bottom-cta"><div><span className="section-kicker">READY WHEN YOU ARE</span><h2>Your learning space is just a click away.</h2></div><button className="portal-button" onClick={()=>navigate('portal')}>Login to Portal <ArrowRight size={16}/></button></div>
       </section>
 	  <TestimonialSlider supabase={supabase}/>
-      <section id="enquiry" style={{maxWidth:'34rem',margin:'0 auto',padding:'3rem 1.25rem'}}>
-        <EnquiryForm supabase={supabase}/>
-      </section>
+      <EnquiryForm supabase={supabase}/>
     </main> : <main className="legal-main">
       <div className="legal-heading"><span className="section-kicker">HARLEEN TUTORING PORTAL</span><h1>{privacy?'Privacy Policy':'Terms of Service'}</h1><p>{privacy?'How information is handled when you use Harleen Tutoring Portal.':'The basic terms for accessing and using the Harleen Tutoring Portal platform.'}</p><small>Last updated: November 20, 2026 · Draft for review</small></div>
       {privacy?<PrivacyContent/>:<TermsContent/>}
