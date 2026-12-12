@@ -50,7 +50,7 @@ try {
 // ignore-duplicates: running twice in a day keeps the first quiz
 const save = await fetch(`${SUPABASE_URL}/rest/v1/daily_quiz?on_conflict=quiz_date`, {
   method: "POST",
-  headers: { apikey: KEY, Authorization: `Bearer ${KEY}`, "Content-Type": "application/json", Prefer: "resolution=ignore-duplicates" },
+  headers: { apikey: KEY, ...(KEY.startsWith("sb_") ? {} : { Authorization: `Bearer ${KEY}` }), "Content-Type": "application/json", Prefer: "resolution=ignore-duplicates" },
   body: JSON.stringify({ quiz_date: today, grade, ...quiz }),
 });
 if (!save.ok) throw new Error(`Supabase ${save.status}: ${await save.text()}`);
