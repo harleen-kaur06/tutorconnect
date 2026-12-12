@@ -1,5 +1,5 @@
 // reCAPTCHA v3 helper. Put your SITE key here (it's public, safe in the repo).
-export const RECAPTCHA_SITE_KEY = "6LcUo0QuAAAAAOeJHYY7R8cg-bR-5Uiv_i4NQN2t";
+export const RECAPTCHA_SITE_KEY = import.meta.env.VITE_RECAPTCHA_SITE_KEY || ""
 
 let loading;
 function loadRecaptcha() {
