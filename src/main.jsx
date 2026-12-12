@@ -3,6 +3,7 @@ import TestimonialSlider from "./forms/TestimonialSlider";
 import AdminFeedback from "./forms/AdminFeedback";
 import { submitPublicForm } from "./forms/recaptcha";
 import "./forms/forms.css";
+import DailyQuiz from "./quiz/DailyQuiz";
 import React, { useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { createClient } from '@supabase/supabase-js'
@@ -409,6 +410,7 @@ function MarketingPage({page,navigate}){
         <div className="steps-grid"><div className="step"><span>01</span><h3>Sign in</h3><p>Access your Harleen Tutoring Portal account through the secure portal.</p></div><div className="step"><span>02</span><h3>Stay organized</h3><p>View classes, assignments and learning updates in one place.</p></div><div className="step"><span>03</span><h3>Keep progressing</h3><p>Submit work, receive feedback and prepare for the next lesson.</p></div></div>
         <div className="bottom-cta"><div><span className="section-kicker">READY WHEN YOU ARE</span><h2>Your learning space is just a click away.</h2></div><button className="portal-button" onClick={()=>navigate('portal')}>Login to Portal <ArrowRight size={16}/></button></div>
       </section>
+	  <DailyQuiz supabase={supabase}/>
 	  <TestimonialSlider supabase={supabase}/>
       <EnquiryForm supabase={supabase}/>
     </main> : <main className="legal-main">

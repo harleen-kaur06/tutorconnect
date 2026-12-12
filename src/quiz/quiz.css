@@ -1,0 +1,6 @@
+.dq{max-width:640px;margin:48px auto;padding:0 20px;text-align:center;user-select:none}
+.dq-card{margin:20px 0;padding:24px;text-align:left;background:#fffdf5;color:#1f2a44;border:3px solid #1f2a44;border-radius:16px}
+.dq-card h3{margin:0 0 6px}
+.dq-q{font-size:1.35rem;font-weight:700}
+.dq-card button{padding:10px 18px;border:0;border-radius:8px;background:#1f2a44;color:#fff;font:inherit;cursor:pointer}
+.dq-a{margin:14px 0 0;font-size:1.2rem}
