@@ -1,3 +1,4 @@
+import { secretKey, publishableKey } from "../_shared/keys.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 const corsHeaders = {
@@ -112,8 +113,8 @@ Deno.serve(async (req) => {
     if (!jwt) return json({ error: "Sign in first." }, 401);
 
     const supabaseUrl = getEnv("SUPABASE_URL");
-    const service = createClient(supabaseUrl, getEnv("SUPABASE_SERVICE_ROLE_KEY"));
-    const userClient = createClient(supabaseUrl, getEnv("SUPABASE_ANON_KEY"));
+    const service = createClient(supabaseUrl, secretKey());
+    const userClient = createClient(supabaseUrl, publishableKey());
     const { data: authData, error: authError } = await userClient.auth.getUser(jwt);
     if (authError || !authData.user) return json({ error: "Your session is invalid. Sign in again." }, 401);
     const userId = authData.user.id;

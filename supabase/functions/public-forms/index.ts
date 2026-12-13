@@ -1,3 +1,4 @@
+import { secretKey } from "../_shared/keys.ts";
 // One edge function for every public form.
 // Deploy: supabase functions deploy public-forms --no-verify-jwt
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.4";
@@ -37,7 +38,7 @@ Deno.serve(async (req) => {
   const captcha = await verifyRecaptcha(token, action);
   if (!captcha.ok) return reply(403, { error: "We couldn't confirm you're human. Refresh the page and try again." });
 
-  const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+  const admin = createClient(Deno.env.get("SUPABASE_URL")!, secretKey());
 
   if (form === "enquiry") {
     const row = {

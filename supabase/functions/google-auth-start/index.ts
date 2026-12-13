@@ -1,3 +1,4 @@
+import { secretKey, publishableKey } from "../_shared/keys.ts";
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
@@ -31,8 +32,8 @@ Deno.serve(async (req) => {
     if (!jwt) return json({ error: "Sign in first." }, 401);
 
     const url = getEnv("SUPABASE_URL");
-    const anon = getEnv("SUPABASE_ANON_KEY");
-    const service = createClient(url, getEnv("SUPABASE_SERVICE_ROLE_KEY"));
+    const anon = publishableKey();
+    const service = createClient(url, secretKey());
     const userClient = createClient(url, anon);
     const { data: userData, error: userError } = await userClient.auth.getUser(jwt);
     if (userError || !userData.user) return json({ error: "Your session is invalid. Sign in again." }, 401);

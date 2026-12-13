@@ -1,3 +1,4 @@
+import { secretKey } from "../_shared/keys.ts";
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
@@ -39,7 +40,7 @@ Deno.serve(async (req) => {
     if (googleError) return appRedirect("error", googleError);
     if (!code || !state) return appRedirect("error", "Missing Google authorization code or state.");
 
-    const service = createClient(getEnv("SUPABASE_URL"), getEnv("SUPABASE_SERVICE_ROLE_KEY"));
+    const service = createClient(getEnv("SUPABASE_URL"), secretKey());
     const { data: stateRow, error: stateError } = await service
       .from("google_oauth_states").select("*").eq("state", state).maybeSingle();
 
