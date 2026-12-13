@@ -381,7 +381,7 @@ function MarketingPage({page,navigate}){
           <span className="hero-kicker"><span className="kicker-dot"></span> A simpler way to stay connected</span>
           <h1>Great learning happens when everyone is <span>in sync.</span></h1>
           <p className="hero-description">Harleen Tutoring Portal brings tutors and students together with a shared space for lessons, assignments, submissions and feedback.</p>
-          <div className="hero-actions"><button className="portal-button hero-cta" onClick={()=>navigate('register')}>Register your child <ArrowRight size={17}/></button><button className="learn-button" onClick={()=>navigate('portal')}>Login to Portal</button><button className="learn-button" onClick={()=>document.getElementById('how-it-works')?.scrollIntoView({behavior:'smooth'})}>See how it works</button></div>
+          <div className="hero-actions"><button className="portal-button hero-cta" onClick={()=>navigate('register')}>Register your child <ArrowRight size={17}/></button><button className="learn-button" onClick={()=>navigate('portal')}>Login to Portal</button><button className="learn-button" onClick={()=>document.getElementById('daily-quiz')?.scrollIntoView({behavior:'smooth'})}>Today's quiz</button><button className="learn-button" onClick={()=>document.getElementById('how-it-works')?.scrollIntoView({behavior:'smooth'})}>See how it works</button></div>
           <div className="hero-proof"><CheckCircle2 size={16}/> One organized place for your learning journey</div>
         </div>
         <div className="hero-visual">
@@ -396,6 +396,7 @@ function MarketingPage({page,navigate}){
           <div className="floating-note note-bottom"><span className="note-icon note-purple"><MessageSquare size={17}/></span><span><b>Helpful feedback</b><small>Keep improving</small></span></div>
         </div>
       </section>
+      <DailyQuiz supabase={supabase}/>
       <section className="feature-section" id="features">
         <div className="section-intro"><span className="section-kicker">MADE FOR LEARNING</span><h2>Everything you need to keep lessons moving.</h2><p>Simple tools help tutors organize their teaching and help students know what comes next.</p></div>
         <div className="feature-grid">
@@ -410,7 +411,6 @@ function MarketingPage({page,navigate}){
         <div className="steps-grid"><div className="step"><span>01</span><h3>Sign in</h3><p>Access your Harleen Tutoring Portal account through the secure portal.</p></div><div className="step"><span>02</span><h3>Stay organized</h3><p>View classes, assignments and learning updates in one place.</p></div><div className="step"><span>03</span><h3>Keep progressing</h3><p>Submit work, receive feedback and prepare for the next lesson.</p></div></div>
         <div className="bottom-cta"><div><span className="section-kicker">READY WHEN YOU ARE</span><h2>Your learning space is just a click away.</h2></div><button className="portal-button" onClick={()=>navigate('portal')}>Login to Portal <ArrowRight size={16}/></button></div>
       </section>
-	  <DailyQuiz supabase={supabase}/>
 	  <TestimonialSlider supabase={supabase}/>
       <EnquiryForm supabase={supabase}/>
     </main> : <main className="legal-main">
